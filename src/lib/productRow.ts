@@ -7,6 +7,8 @@ import { bandFloor } from "@/lib/format";
 
 /** Free blur: the API sent no revenue for this row. The server decides; there is no client flag. */
 export const gmvLocked = (p: any) => p?.gmv_locked === true;
+/** Free rows with the blur on: the API sends no name, photo, exact price or TikTok link (2026-12-05). */
+export const nameLocked = (p: any) => p?.name_locked === true;
 
 /** Exact score, or null when the server sent only a band (blurred Free rows). */
 export const exactScore = (p: any): number | null => {

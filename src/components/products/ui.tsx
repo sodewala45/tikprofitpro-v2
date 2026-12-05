@@ -17,6 +17,10 @@ import { useServerConfig } from "@/hooks/useServerConfig";
 
 // Price: a cents-looking value is read as dollars when the sales data agrees; anything else shows "—".
 export const Price = ({ p }: { p: any }) => {
+  // Locked (Free) rows get a range from the API instead of the exact price.
+  if (p?.name_locked) return p.price_band
+    ? <span className="text-muted-foreground" title="Price range. Unlock to see the exact price.">{p.price_band}</span>
+    : <span className="text-muted-foreground">—</span>;
   const v = displayPrice(p);
   return v == null
     ? <span className="text-muted-foreground" title="Price not available for this product">—</span>
@@ -49,6 +53,15 @@ export const LockedValue = ({ bucket, w, hint, to = "/pricing" }: { bucket?: str
     <Lock className="h-3 w-3 shrink-0 text-muted-foreground" strokeWidth={1.75} />
     <span className="sr-only">Locked</span>
   </Link>
+);
+
+/** Name of a locked (Free) product: the API sends none, so show a lock instead of a searchable title. */
+export const LockedName = () => (
+  <span className="inline-flex items-center gap-1.5 text-foreground/80">
+    <Lock className="h-3.5 w-3.5 shrink-0 text-muted-foreground" strokeWidth={1.75} />
+    <SkeletonBar w={140} />
+    <span className="sr-only">Locked product</span>
+  </span>
 );
 
 /** Score bar with the exact score, or the band the server sent for a blurred row. */

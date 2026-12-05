@@ -4,9 +4,9 @@ import { fmtNum, fmtUsd, leafCategory } from "@/lib/format";
 import { isEstimated7d, windowText, revenueFor, unitsFor } from "@/lib/productFormat";
 import { CreatorsSection, SuppliersTeaser } from "@/components/ProductUnlock";
 import {
-  Delta, Drawer, DrawerHeader, LockedValue, Price, Stat, StagePill, Thumb,
+  Delta, Drawer, DrawerHeader, LockedName, LockedValue, Price, Stat, StagePill, Thumb,
 } from "./ui";
-import { adSpendValue, gmvLocked, scoreText } from "@/lib/productRow";
+import { adSpendValue, gmvLocked, nameLocked, scoreText } from "@/lib/productRow";
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- product rows are untyped across the app */
 
@@ -18,6 +18,7 @@ export default function ProductDrawer({ product, isFree, freeBlur, creatorsV2, o
   const w = Number(product.window_days);
   const short = Number.isFinite(w) && w > 0 && w < 7 ? Math.round(w) : null;
   const locked = gmvLocked(product);
+  const hidden = nameLocked(product);
   const ad = adSpendValue(product);
 
   return (
@@ -25,7 +26,7 @@ export default function ProductDrawer({ product, isFree, freeBlur, creatorsV2, o
       <DrawerHeader
         onClose={onClose}
         left={<Thumb src={product.image_storage_url || product.thumbnail_url} alt={product.product_name} size={56} />}
-        title={product.product_name}
+        title={hidden ? <LockedName /> : product.product_name}
         sub={<div className="flex items-center gap-2"><span>{leafCategory(product.category)}</span><StagePill phase={product.trend_phase} /></div>}
       />
       <div className="p-5 space-y-5">
@@ -60,7 +61,7 @@ export default function ProductDrawer({ product, isFree, freeBlur, creatorsV2, o
           <Stat label="Reviews" value={fmtNum(product.review_count)} />
           <Stat label="First seen" value={product.first_seen_at ? new Date(product.first_seen_at).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : "—"} />
         </div>
-        <div className="flex flex-col sm:flex-row gap-2">
+        {!hidden && <div className="flex flex-col sm:flex-row gap-2">
           <button onClick={() => onSuppliers(product)} className="app-btn h-10 flex-1"><Factory className="h-4 w-4" strokeWidth={1.75} /> Find suppliers</button>
           {safeUrl(product.tiktok_product_url) && (
             <a href={safeUrl(product.tiktok_product_url)} target="_blank" rel="noopener noreferrer" className="app-btn-ghost h-10 flex-1">
@@ -70,7 +71,12 @@ export default function ProductDrawer({ product, isFree, freeBlur, creatorsV2, o
           <button onClick={() => onList(product)} className="app-btn-ghost h-10 flex-1">
             <ShoppingBag className="h-4 w-4" strokeWidth={1.75} /> List product
           </button>
-        </div>
+        </div>}
+        {hidden && (
+          <p className="text-[13px] text-muted-foreground">
+            The product name, photo, price and TikTok link are hidden on the Free plan. Unlock this product to see it and its suppliers.
+          </p>
+        )}
         {freeBlur && isFree && product.id && <SuppliersTeaser productId={String(product.id)} />}
         {creatorsV2 && product.id && <CreatorsSection productId={String(product.id)} />}
       </div>

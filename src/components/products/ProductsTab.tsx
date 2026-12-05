@@ -4,10 +4,10 @@ import { track } from "@/lib/track";
 import { isApiError } from "@/lib/api";
 import { fmtNum, fmtUsd, leafCategory } from "@/lib/format";
 import { isEstimated7d, windowText } from "@/lib/productFormat";
-import { STAGE, gmvLocked, isNewProduct, rowFigures } from "@/lib/productRow";
+import { STAGE, gmvLocked, isNewProduct, nameLocked, rowFigures } from "@/lib/productRow";
 import { ADDED, type ProductList } from "@/hooks/useProductList";
 import {
-  Delta, Empty, Est, LockedValue, Pager, Price, Score, SearchBox, SortTh, StagePill, Thumb, UpgradeRow,
+  Delta, Empty, Est, LockedName, LockedValue, Pager, Price, Score, SearchBox, SortTh, StagePill, Thumb, UpgradeRow,
   type SortKey,
 } from "./ui";
 
@@ -128,7 +128,7 @@ export default function ProductsTab({ list, onOpen, onSuppliers }: {
                       <div className="flex items-center gap-3">
                         <Thumb src={p.image_storage_url || p.thumbnail_url} alt={p.product_name} />
                         <div className="min-w-0">
-                          <div className="line-clamp-1 font-medium text-foreground">{p.product_name}</div>
+                          <div className="line-clamp-1 font-medium text-foreground">{nameLocked(p) ? <LockedName /> : p.product_name}</div>
                           <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-muted-foreground">
                             <span className="truncate">{leafCategory(p.category) || "Uncategorised"}</span>
                             {isNewProduct(p, 30) && <span className="shrink-0 rounded bg-muted px-1.5 text-[11px] text-foreground">New</span>}
@@ -146,8 +146,8 @@ export default function ProductsTab({ list, onOpen, onSuppliers }: {
                     <td className="app-td app-num"><Score p={p} /></td>
                     <td className="app-td"><StagePill phase={p.trend_phase} /></td>
                     <td className="app-td text-right">
-                      <button onClick={e => { e.stopPropagation(); onSuppliers(p); }} className="app-btn-ghost h-7 px-2.5 text-[12px] opacity-80 group-hover:opacity-100">
-                        Suppliers
+                      <button onClick={e => { e.stopPropagation(); if (nameLocked(p)) { onOpen(p); } else { onSuppliers(p); } }} className="app-btn-ghost h-7 px-2.5 text-[12px] opacity-80 group-hover:opacity-100">
+                        {nameLocked(p) ? "Unlock" : "Suppliers"}
                       </button>
                     </td>
                   </tr>
@@ -165,7 +165,7 @@ export default function ProductsTab({ list, onOpen, onSuppliers }: {
               <button key={p.id ?? i} onClick={() => onOpen(p)} className="w-full text-left px-3 py-3 flex gap-3 active:bg-muted/40">
                 <Thumb src={p.image_storage_url || p.thumbnail_url} alt={p.product_name} size={48} />
                 <div className="min-w-0 flex-1">
-                  <div className="line-clamp-2 text-[13px] font-medium text-foreground">{p.product_name}</div>
+                  <div className="line-clamp-2 text-[13px] font-medium text-foreground">{nameLocked(p) ? <LockedName /> : p.product_name}</div>
                   <div className="mt-1.5 flex items-center gap-3 text-[12px] tabular-nums text-muted-foreground">
                     <span className="text-foreground"><Price p={p} /></span>
                     {gmvLocked(p) ? <span className="inline-flex items-center gap-1"><LockedValue bucket={p.gmv_bucket} w={36} /> / {winShort}</span>
@@ -179,7 +179,9 @@ export default function ProductsTab({ list, onOpen, onSuppliers }: {
           </div>
 
           {isFree && planKnown && (blurOn && catalogueSize
-            ? <UpgradeRow price={config.offers.pro_price_label} text={`You're seeing ${items.length} of ${catalogueSize} products. Revenue is shown for the top ${items.filter(p => !gmvLocked(p)).length}.`} cta={`See all ${catalogueSize}`} />
+            ? <UpgradeRow price={config.offers.pro_price_label} text={items.some(p => !gmvLocked(p))
+              ? `You're seeing ${items.length} of ${catalogueSize} products. Revenue is shown for the top ${items.filter(p => !gmvLocked(p)).length}.`
+              : `You're seeing ${items.length} of ${catalogueSize} products, locked. Unlock one for ${config.offers.unlock?.price_label ?? "$1"}, or go Pro to see them all.`} cta={`See all ${catalogueSize}`} />
             : <UpgradeRow price={config.offers.pro_price_label} text={`The Free plan shows the top ${freeLimit} products. Pro unlocks the full list and search.`} />)}
 
           {(list.page > 1 || list.hasMore) && (
