@@ -6,7 +6,7 @@ import { CreatorsSection, SuppliersTeaser } from "@/components/ProductUnlock";
 import {
   Delta, Drawer, DrawerHeader, LockedName, LockedValue, Price, Stat, StagePill, Thumb,
 } from "./ui";
-import { adSpendValue, gmvLocked, nameLocked, scoreText } from "@/lib/productRow";
+import { adSpendValue, gmvLocked, lockedRow, nameLocked, scoreText } from "@/lib/productRow";
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- product rows are untyped across the app */
 
@@ -19,6 +19,7 @@ export default function ProductDrawer({ product, isFree, freeBlur, creatorsV2, o
   const short = Number.isFinite(w) && w > 0 && w < 7 ? Math.round(w) : null;
   const locked = gmvLocked(product);
   const hidden = nameLocked(product);
+  const gated = lockedRow(product);       // fully locked, or a name-only teaser: no link, no suppliers yet
   const ad = adSpendValue(product);
 
   return (
@@ -26,7 +27,7 @@ export default function ProductDrawer({ product, isFree, freeBlur, creatorsV2, o
       <DrawerHeader
         onClose={onClose}
         left={<Thumb src={product.image_storage_url || product.thumbnail_url} alt={product.product_name} size={56} />}
-        title={hidden ? <LockedName /> : product.product_name}
+        title={hidden ? <LockedName seed={product.id} /> : product.product_name}
         sub={<div className="flex items-center gap-2"><span>{leafCategory(product.category)}</span><StagePill phase={product.trend_phase} /></div>}
       />
       <div className="p-5 space-y-5">
@@ -41,7 +42,7 @@ export default function ProductDrawer({ product, isFree, freeBlur, creatorsV2, o
             <>
               <Stat label={short ? `Revenue, ${windowText(short)}` : "Revenue, 7 days"}
                 value={<LockedValue bucket={product.gmv_bucket} w={64} />} sub={<Delta v={product.gmv_growth_pct} />} />
-              <Stat label={short ? `Units, ${windowText(short)}` : "Units, 7 days"} value={<LockedValue w={48} />} />
+              <Stat label={short ? `Units, ${windowText(short)}` : "Units, 7 days"} value={<LockedValue bucket={product.units_bucket} w={48} />} />
             </>
           ) : short ? (
             <>
@@ -54,14 +55,14 @@ export default function ProductDrawer({ product, isFree, freeBlur, creatorsV2, o
               <Stat label={isEstimated7d(product) ? "Units, 7 days (est.)" : "Units, 7 days"} value={fmtNum(product.units_sold_7d)} />
             </>
           )}
-          <Stat label="Video views" value={fmtNum(product.video_views)} />
-          <Stat label="Creators" value={fmtNum(product.creator_count)} />
+          <Stat label="Video views" value={locked && product.video_views == null ? (product.video_views_bucket ?? "—") : fmtNum(product.video_views)} />
+          <Stat label="Creators" value={locked && product.creator_count == null ? (product.creators_bucket ?? "—") : fmtNum(product.creator_count)} />
           <Stat label="Score" value={scoreText(product)} />
           <Stat label="Ad spend" value={locked ? <LockedValue w={48} /> : ad != null ? fmtUsd(ad) : "—"} />
           <Stat label="Reviews" value={fmtNum(product.review_count)} />
           <Stat label="First seen" value={product.first_seen_at ? new Date(product.first_seen_at).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : "—"} />
         </div>
-        {!hidden && <div className="flex flex-col sm:flex-row gap-2">
+        {!gated && <div className="flex flex-col sm:flex-row gap-2">
           <button onClick={() => onSuppliers(product)} className="app-btn h-10 flex-1"><Factory className="h-4 w-4" strokeWidth={1.75} /> Find suppliers</button>
           {safeUrl(product.tiktok_product_url) && (
             <a href={safeUrl(product.tiktok_product_url)} target="_blank" rel="noopener noreferrer" className="app-btn-ghost h-10 flex-1">
@@ -72,9 +73,11 @@ export default function ProductDrawer({ product, isFree, freeBlur, creatorsV2, o
             <ShoppingBag className="h-4 w-4" strokeWidth={1.75} /> List product
           </button>
         </div>}
-        {hidden && (
+        {gated && (
           <p className="text-[13px] text-muted-foreground">
-            The product name, photo, price and TikTok link are hidden on the Free plan. Unlock this product to see it and its suppliers.
+            {hidden
+              ? "The product name, photo, price and TikTok link are hidden on the Free plan. Unlock this product to see it and its suppliers."
+              : "Exact price, revenue, the TikTok link and suppliers are locked on the Free plan. Unlock this product to see them."}
           </p>
         )}
         {freeBlur && isFree && product.id && <SuppliersTeaser productId={String(product.id)} />}

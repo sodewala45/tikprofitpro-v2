@@ -18,7 +18,7 @@ import { useServerConfig } from "@/hooks/useServerConfig";
 // Price: a cents-looking value is read as dollars when the sales data agrees; anything else shows "—".
 export const Price = ({ p }: { p: any }) => {
   // Locked (Free) rows get a range from the API instead of the exact price.
-  if (p?.name_locked) return p.price_band
+  if (p?.name_locked || p?.teaser) return p.price_band
     ? <span className="text-muted-foreground" title="Price range. Unlock to see the exact price.">{p.price_band}</span>
     : <span className="text-muted-foreground">—</span>;
   const v = displayPrice(p);
@@ -55,11 +55,24 @@ export const LockedValue = ({ bucket, w, hint, to = "/pricing" }: { bucket?: str
   </Link>
 );
 
-/** Name of a locked (Free) product: the API sends none, so show a lock instead of a searchable title. */
-export const LockedName = () => (
-  <span className="inline-flex items-center gap-1.5 text-foreground/80">
+// Placeholder words for a locked name. The API sends no name, so these are made up and blurred on screen:
+// it reads like a hidden title instead of an empty grey bar (owner, 2026-12-10: "not looking good").
+const FAKE_NAMES = [
+  "Premium Soft Everyday Bundle Set", "Portable Mini Rechargeable Gadget", "Waterproof Long Lasting Formula",
+  "Cozy Oversized Home Collection", "Stainless Kitchen Essentials Kit", "Viral Glow Daily Care Serum",
+  "Compact Travel Organizer Pack", "Lightweight Breathable Fit Style",
+];
+const fakeName = (seed?: string) => {
+  let h = 0;
+  for (const c of String(seed ?? "")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return FAKE_NAMES[h % FAKE_NAMES.length];
+};
+
+/** Name of a locked (Free) product: a blurred placeholder title plus a lock, never the real name. */
+export const LockedName = ({ seed }: { seed?: string }) => (
+  <span className="inline-flex items-center gap-1.5 text-foreground/80" title="Unlock to see the product name">
     <Lock className="h-3.5 w-3.5 shrink-0 text-muted-foreground" strokeWidth={1.75} />
-    <SkeletonBar w={140} />
+    <span aria-hidden className="select-none blur-[5px] pointer-events-none">{fakeName(seed)}</span>
     <span className="sr-only">Locked product</span>
   </span>
 );

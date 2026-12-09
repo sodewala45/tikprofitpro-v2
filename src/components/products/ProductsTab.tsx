@@ -4,7 +4,7 @@ import { track } from "@/lib/track";
 import { isApiError } from "@/lib/api";
 import { fmtNum, fmtUsd, leafCategory } from "@/lib/format";
 import { isEstimated7d, windowText } from "@/lib/productFormat";
-import { STAGE, gmvLocked, isNewProduct, nameLocked, rowFigures } from "@/lib/productRow";
+import { STAGE, gmvLocked, isNewProduct, lockedRow, nameLocked, rowFigures } from "@/lib/productRow";
 import { ADDED, type ProductList } from "@/hooks/useProductList";
 import {
   Delta, Empty, Est, LockedName, LockedValue, Pager, Price, Score, SearchBox, SortTh, StagePill, Thumb, UpgradeRow,
@@ -128,7 +128,7 @@ export default function ProductsTab({ list, onOpen, onSuppliers }: {
                       <div className="flex items-center gap-3">
                         <Thumb src={p.image_storage_url || p.thumbnail_url} alt={p.product_name} />
                         <div className="min-w-0">
-                          <div className="line-clamp-1 font-medium text-foreground">{nameLocked(p) ? <LockedName /> : p.product_name}</div>
+                          <div className="line-clamp-1 font-medium text-foreground">{nameLocked(p) ? <LockedName seed={p.id} /> : p.product_name}</div>
                           <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-muted-foreground">
                             <span className="truncate">{leafCategory(p.category) || "Uncategorised"}</span>
                             {isNewProduct(p, 30) && <span className="shrink-0 rounded bg-muted px-1.5 text-[11px] text-foreground">New</span>}
@@ -140,14 +140,14 @@ export default function ProductsTab({ list, onOpen, onSuppliers }: {
                     <td className="app-td app-num font-medium text-foreground">{gmvLocked(p)
                       ? <LockedValue bucket={p.gmv_bucket} w={44} hint={p.gmv_bucket ? `Revenue range: ${p.gmv_bucket}. Upgrade to see the exact revenue.` : undefined} />
                       : <>{fmtUsd(revVal(p))}{!win && <Est p={p} />}</>}<Delta v={p.gmv_growth_pct} /></td>
-                    <td className="app-td app-num">{gmvLocked(p) ? <LockedValue w={32} /> : <>{fmtNum(unitsVal(p))}{!win && <Est p={p} />}</>}</td>
-                    <td className="app-td app-num hidden xl:table-cell">{fmtNum(p.video_views)}</td>
-                    <td className="app-td app-num hidden lg:table-cell">{fmtNum(p.creator_count)}</td>
+                    <td className="app-td app-num">{gmvLocked(p) ? <LockedValue bucket={p.units_bucket} w={32} hint={p.units_bucket ? `Units sold: ${p.units_bucket}. Upgrade to see the exact number.` : undefined} /> : <>{fmtNum(unitsVal(p))}{!win && <Est p={p} />}</>}</td>
+                    <td className="app-td app-num hidden xl:table-cell">{gmvLocked(p) && p.video_views == null ? (p.video_views_bucket ?? "—") : fmtNum(p.video_views)}</td>
+                    <td className="app-td app-num hidden lg:table-cell">{gmvLocked(p) && p.creator_count == null ? (p.creators_bucket ?? "—") : fmtNum(p.creator_count)}</td>
                     <td className="app-td app-num"><Score p={p} /></td>
                     <td className="app-td"><StagePill phase={p.trend_phase} /></td>
                     <td className="app-td text-right">
-                      <button onClick={e => { e.stopPropagation(); if (nameLocked(p)) { onOpen(p); } else { onSuppliers(p); } }} className="app-btn-ghost h-7 px-2.5 text-[12px] opacity-80 group-hover:opacity-100">
-                        {nameLocked(p) ? "Unlock" : "Suppliers"}
+                      <button onClick={e => { e.stopPropagation(); if (lockedRow(p)) { onOpen(p); } else { onSuppliers(p); } }} className="app-btn-ghost h-7 px-2.5 text-[12px] opacity-80 group-hover:opacity-100">
+                        {lockedRow(p) ? "Unlock" : "Suppliers"}
                       </button>
                     </td>
                   </tr>
@@ -165,7 +165,7 @@ export default function ProductsTab({ list, onOpen, onSuppliers }: {
               <button key={p.id ?? i} onClick={() => onOpen(p)} className="w-full text-left px-3 py-3 flex gap-3 active:bg-muted/40">
                 <Thumb src={p.image_storage_url || p.thumbnail_url} alt={p.product_name} size={48} />
                 <div className="min-w-0 flex-1">
-                  <div className="line-clamp-2 text-[13px] font-medium text-foreground">{nameLocked(p) ? <LockedName /> : p.product_name}</div>
+                  <div className="line-clamp-2 text-[13px] font-medium text-foreground">{nameLocked(p) ? <LockedName seed={p.id} /> : p.product_name}</div>
                   <div className="mt-1.5 flex items-center gap-3 text-[12px] tabular-nums text-muted-foreground">
                     <span className="text-foreground"><Price p={p} /></span>
                     {gmvLocked(p) ? <span className="inline-flex items-center gap-1"><LockedValue bucket={p.gmv_bucket} w={36} /> / {winShort}</span>
