@@ -9,6 +9,10 @@ import { bandFloor } from "@/lib/format";
 export const gmvLocked = (p: any) => p?.gmv_locked === true;
 /** Free rows with the blur on: the API sends no name, photo, exact price or TikTok link (2026-12-05). */
 export const nameLocked = (p: any) => p?.name_locked === true;
+/** Free teaser rows (2026-12-10): name and photo shown, everything else still locked (no link, shop, suppliers). */
+export const teaserRow = (p: any) => p?.teaser === true;
+/** Any Free row that still needs the unlock: fully locked or a name-only teaser. */
+export const lockedRow = (p: any) => nameLocked(p) || teaserRow(p);
 
 /** Exact score, or null when the server sent only a band (blurred Free rows). */
 export const exactScore = (p: any): number | null => {

@@ -12,6 +12,23 @@ import { useServerConfig } from "@/hooks/useServerConfig";
 import { useAuth } from "@/contexts/AuthContext";
 import { formatPrice, normalizeStage } from "@/lib/productFormat";
 import { track } from "@/lib/track";
+import { LockedName } from "@/components/products/ui";
+import { bandFloor } from "@/lib/format";
+
+/* eslint-disable @typescript-eslint/no-explicit-any -- product rows are untyped across the app */
+// Free rows with the blur on carry a score band and a price range instead of exact values (2026-12-10).
+const scorePct = (p: any): number => {
+  const n = Number(p?.virality_score);
+  if (p?.virality_score != null && Number.isFinite(n)) return Math.max(0, Math.min(100, n));
+  return Math.max(0, Math.min(100, bandFloor(p?.virality_band) ?? 0));
+};
+const scoreLabel = (p: any): string => {
+  const n = Number(p?.virality_score);
+  if (p?.virality_score != null && Number.isFinite(n)) return `${Math.round(n)}%`;
+  return typeof p?.virality_band === "string" && p.virality_band ? p.virality_band : "—";
+};
+const priceLabel = (p: any): string =>
+  (p?.name_locked || p?.teaser) ? (p?.price_band ?? "—") : formatPrice(p);
 
 const iconMap = {
   total_products: Package,
@@ -199,16 +216,16 @@ const Dashboard = () => {
                           >
                             <Package className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
                           </div>
-                          <span className="truncate">{product.product_name}</span>
+                          <span className="truncate">{product.name_locked ? <LockedName seed={product.id} /> : product.product_name}</span>
                         </div>
                       </td>
                       <td className="py-3.5 px-4 text-muted-foreground text-sm">{product.category}</td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2">
                           <div className="w-16 h-2 rounded-full bg-muted overflow-hidden">
-                            <div className="h-full rounded-full bg-primary" style={{ width: `${product.virality_score ?? 0}%` }} />
+                            <div className="h-full rounded-full bg-primary" style={{ width: `${scorePct(product)}%` }} />
                           </div>
-                          <span className="text-sm font-medium text-muted-foreground w-9">{product.virality_score ?? 0}%</span>
+                          <span className="text-sm font-medium text-muted-foreground w-12">{scoreLabel(product)}</span>
                         </div>
                       </td>
                       <td className="py-3.5 px-4">
@@ -216,7 +233,7 @@ const Dashboard = () => {
                           {stageLabel(product.trend_phase)}
                         </Badge>
                       </td>
-                      <td className="py-3.5 px-4 text-muted-foreground font-medium">{formatPrice(product)}</td>
+                      <td className="py-3.5 px-4 text-muted-foreground font-medium">{priceLabel(product)}</td>
                     </tr>
                   ))}
                   {products.length === 0 && (
@@ -252,7 +269,7 @@ const Dashboard = () => {
                         <Package className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
                       </div>
                       <div className="min-w-0">
-                        <p className="font-semibold text-sm md:text-base truncate">{product.product_name}</p>
+                        <p className="font-semibold text-sm md:text-base truncate">{product.name_locked ? <LockedName seed={product.id} /> : product.product_name}</p>
                         <p className="text-xs md:text-sm text-muted-foreground">{product.category}</p>
                       </div>
                     </div>
@@ -263,11 +280,11 @@ const Dashboard = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="w-16 h-2 rounded-full bg-muted overflow-hidden">
-                        <div className="h-full rounded-full bg-primary" style={{ width: `${product.virality_score ?? 0}%` }} />
+                        <div className="h-full rounded-full bg-primary" style={{ width: `${scorePct(product)}%` }} />
                       </div>
-                      <span className="text-sm text-muted-foreground">{product.virality_score ?? 0}%</span>
+                      <span className="text-sm text-muted-foreground">{scoreLabel(product)}</span>
                     </div>
-                    <span className="text-sm md:text-base font-medium text-muted-foreground">{formatPrice(product)}</span>
+                    <span className="text-sm md:text-base font-medium text-muted-foreground">{priceLabel(product)}</span>
                   </div>
                 </div>
               ))}
