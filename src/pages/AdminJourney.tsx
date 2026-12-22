@@ -117,7 +117,7 @@ const Bars = ({ values, label }: { values: number[]; label: string }) => {
   return (
     <div aria-label={label} className="flex h-16 items-end gap-0.5">
       {values.map((v, i) => (
-        <div key={i} title={String(v)} className="flex-1 rounded-sm bg-primary/70" style={{ height: `${Math.max(3, (v / max) * 100)}%` }} />
+        <div key={i} title={String(v)} className="flex-1 rounded-sm bg-muted-foreground/80 transition-colors hover:bg-muted-foreground" style={{ height: `${Math.max(3, (v / max) * 100)}%` }} />
       ))}
     </div>
   );
