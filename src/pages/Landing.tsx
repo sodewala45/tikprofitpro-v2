@@ -227,7 +227,7 @@ const Landing = () => {
                   <span>Listing</span><span className="text-right">Unit</span><span className="text-right">MOQ</span><span className="text-right">Match</span>
                 </div>
                 {[
-                  ["Factory listing · Alibaba", "$3.45", "1", "High", "#067647", "#ECFDF3"],
+                  ["Factory listing · Alibaba", "$2.10", "200", "High", "#067647", "#ECFDF3"],
                   ["Store listing · AliExpress", "$3.45", "1", "High", "#067647", "#ECFDF3"],
                   ["Similar item · Amazon", "$7.99", "1", "Partial", "#B54708", "#FFFAEB"],
                 ].map(([n, c, m, conf, fg, bg]) => (
