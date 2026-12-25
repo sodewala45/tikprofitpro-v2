@@ -127,8 +127,8 @@ export function ProductsCta() {
   );
 }
 
-export const TOOL_LINKS = [
-  { path: "/tools/tiktok-shop-profit-calculator", label: "TikTok Shop profit calculator", blurb: "Net profit, margin and break-even ROAS after the 6% fee." },
+export const TOOL_LINKS: { path: string; label: string; blurb: ReactNode }[] = [
+  { path: "/tools/tiktok-shop-profit-calculator", label: "TikTok Shop profit calculator", blurb: <>Net profit, margin and break-even ROAS after the <Link to={href("/blog/tiktok-shop-fees-us-sellers")} className="underline underline-offset-2 hover:text-[#0B0B0C]">6% TikTok Shop seller fee</Link>.</> },
   { path: "/tools/tiktok-affiliate-commission-calculator", label: "Affiliate commission calculator", blurb: "What a creator earns from views, conversion and commission." },
   { path: "/tools/tiktok-money-calculator", label: "TikTok money calculator", blurb: "Creator Rewards and sponsored-post estimates from views." },
   { path: "/tools/tiktok-engagement-rate-calculator", label: "Engagement rate calculator", blurb: "Engagement rate with follower-tier benchmarks." },
@@ -161,6 +161,11 @@ export function HubLinks({ current }: { current: string }) {
           <span className="block text-[13px] mk-muted">Guides from the TikProfitPro Data Research Team.</span>
         </li>
       </ul>
+      <p className="mt-5 text-[15px] leading-relaxed text-[#2A2C30]">
+        <strong>Ready to go further?</strong>{" "}
+        <Link to={href("/")} className="font-medium underline underline-offset-2 hover:text-[#0B0B0C]">Sign up or start a free plan</Link>
+        {" "}to research trending products, check margins and find suppliers.
+      </p>
       <h3 className="mt-6 text-[15px] font-semibold">Profit calculator by category</h3>
       <ul className="mt-2 flex flex-wrap gap-2">
         {CATEGORIES.map((c) => (
