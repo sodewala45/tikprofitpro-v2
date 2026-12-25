@@ -75,9 +75,9 @@ export const STATIC_ROUTES: Record<string, RouteSeo> = {
     canonicalPath: "/tools/tiktok-shop-profit-calculator",
   },
   "/tools": {
-    title: "Free TikTok Shop Calculators for Sellers and Creators",
+    title: "Free TikTok Shop Tools: Calculators for Sellers and Creators",
     description:
-      "Free TikTok Shop calculators, no sign-up: profit and break-even ROAS after the 6% fee, affiliate earnings, creator pay and engagement rate, with sources.",
+      "Free TikTok Shop tools, no sign-up: profit and break-even ROAS after the 6% fee, affiliate earnings, creator pay and engagement rate, with sources.",
     priority: 0.8,
     changefreq: "monthly",
     jsonLd: () => [breadcrumbLd([{ name: "Home", path: "/" }, { name: "Free tools", path: "/tools" }])],
