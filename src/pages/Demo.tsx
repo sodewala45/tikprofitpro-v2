@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
+import PageCopy from "@/components/PageCopy";
+import { DEMO_COPY } from "@/seo/pageCopy";
 
 const DEMO_VIDEO_ID = "lWwx4ZflJyU";
 
@@ -51,6 +53,7 @@ export default function Demo() {
               Browse Tutorials
             </Link>
           </div>
+          <div className="text-foreground"><PageCopy copy={DEMO_COPY} /></div>
         </div>
       </main>
       <Footer />

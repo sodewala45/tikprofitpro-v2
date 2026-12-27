@@ -3,6 +3,8 @@ import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { suppliers } from "@/lib/suppliers-data";
 import { safeHref } from "@/lib/safeUrl";
+import PageCopy from "@/components/PageCopy";
+import { SUPPLIERS_COPY } from "@/seo/pageCopy";
 
 const Suppliers = () => (
   <div className="min-h-screen" style={{ background: "#080808", color: "#e8e8e8" }}>
@@ -33,6 +35,7 @@ const Suppliers = () => (
           </motion.div>
         ))}
       </div>
+      <PageCopy copy={SUPPLIERS_COPY} />
     </section>
 
     <Footer />

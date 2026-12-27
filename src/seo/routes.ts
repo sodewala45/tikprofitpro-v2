@@ -4,6 +4,7 @@
 // posts) build their metadata in their own modules and are checked by the same test.
 import { breadcrumbLd, faqLd, organizationLd, productAppLd, websiteLd, type JsonLd } from "./schema";
 import { HOME_FAQS } from "./homeFaqs";
+import { DEMO_COPY, PRICING_COPY, SUPPLIERS_COPY, TUTORIALS_COPY } from "./pageCopy";
 
 export type ChangeFreq = "daily" | "weekly" | "monthly" | "yearly";
 
@@ -40,7 +41,7 @@ export const STATIC_ROUTES: Record<string, RouteSeo> = {
       "TikProfitPro plans: start free with the top 10 trending TikTok Shop products, or go Pro at $39/mo for the full list, product search and sourcing credits.",
     priority: 0.9,
     changefreq: "monthly",
-    jsonLd: () => [productAppLd(), crumbs("Pricing", "/pricing")],
+    jsonLd: () => [productAppLd(), crumbs("Pricing", "/pricing"), faqLd(PRICING_COPY.faqs)],
   },
   "/demo": {
     title: "TikProfitPro Demo: Trending Product to Supplier in 2 Min",
@@ -48,7 +49,7 @@ export const STATIC_ROUTES: Record<string, RouteSeo> = {
       "Watch a 2-minute TikProfitPro demo: spot a trending TikTok Shop product, check its margin after fees and find Alibaba suppliers for it before you list it.",
     priority: 0.6,
     changefreq: "monthly",
-    jsonLd: () => [crumbs("Demo", "/demo")],
+    jsonLd: () => [crumbs("Demo", "/demo"), faqLd(DEMO_COPY.faqs)],
   },
   "/tutorials": {
     title: "TikTok Shop Product Research Tutorials | TikProfitPro",
@@ -56,7 +57,7 @@ export const STATIC_ROUTES: Record<string, RouteSeo> = {
       "Short video tutorials: find trending TikTok Shop products, read virality scores, compare supplier costs and check real margin before you list a product.",
     priority: 0.6,
     changefreq: "monthly",
-    jsonLd: () => [crumbs("Tutorials", "/tutorials")],
+    jsonLd: () => [crumbs("Tutorials", "/tutorials"), faqLd(TUTORIALS_COPY.faqs)],
   },
   "/suppliers": {
     title: "TikTok Shop Suppliers: Where to Source Products (2026)",
@@ -64,7 +65,7 @@ export const STATIC_ROUTES: Record<string, RouteSeo> = {
       "Where US TikTok Shop sellers source products: Alibaba, AliExpress and other marketplaces compared by category, shipping and minimum order, plus vetting.",
     priority: 0.6,
     changefreq: "monthly",
-    jsonLd: () => [crumbs("Where to source", "/suppliers")],
+    jsonLd: () => [crumbs("Where to source", "/suppliers"), faqLd(SUPPLIERS_COPY.faqs)],
   },
   "/calculator": {
     title: "In-App TikTok Shop Margin Calculator | TikProfitPro",

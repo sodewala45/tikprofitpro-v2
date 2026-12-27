@@ -3,6 +3,8 @@ import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import Layout from "@/components/Layout";
 import { useAuth } from "@/contexts/AuthContext";
+import PageCopy from "@/components/PageCopy";
+import { TUTORIALS_COPY } from "@/seo/pageCopy";
 
 interface TutorialVideo {
   id: string;
@@ -67,6 +69,7 @@ function TutorialsContent() {
       <div className="text-center text-sm text-muted-foreground py-4">
         More tutorials coming soon.
       </div>
+      <div className="text-foreground"><PageCopy copy={TUTORIALS_COPY} /></div>
     </div>
   );
 }

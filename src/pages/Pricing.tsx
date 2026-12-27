@@ -10,6 +10,8 @@ import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { track } from "@/lib/track";
 import { useServerConfig } from "@/hooks/useServerConfig";
+import PageCopy from "@/components/PageCopy";
+import { PRICING_COPY } from "@/seo/pageCopy";
 
 const Pricing = () => {
   const { session } = useAuth();
@@ -116,6 +118,7 @@ const Pricing = () => {
         </div>
 
         <p className="text-center text-xs mt-8" style={{ color: "#555" }}>No contracts · Cancel anytime · 7-day money back guarantee</p>
+        <PageCopy copy={PRICING_COPY} faqTitle="Pricing FAQ" />
       </section>
 
       <Footer />
