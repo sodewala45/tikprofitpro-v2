@@ -7,6 +7,7 @@ import {
   Bluf, DataTable, EmbedCodeButton, FaqBlock, HubLinks, NumberField, ProductsCta, Section, SourceList, Stat,
 } from "@/components/tools/parts";
 import NotFound from "@/pages/NotFound";
+import { BenchmarksBlufExtra, ProfitabilitySection, WhatToCheckExtra, faqMore, hubLead } from "@/components/tools/CategoryExtras";
 import { fmtMoney, fmtPct, shopProfit } from "@/lib/calculators";
 import { VERIFIED_REFERRAL_PCT, SOURCES } from "@/data/sources";
 import {
@@ -110,7 +111,7 @@ function CategoryBenchmarks({ c }: { c: CategoryBenchmark }) {
   return (
     <>
       <Section id="benchmarks" title={`${n} benchmarks on TikTok Shop`}
-        bluf={<>Across {c.n} top-selling {n} products, the median selling price was {row.price} and the median listed affiliate commission was {row.commission}. {row.video} of the group's revenue came from videos and {row.live} from LIVE ({DATA_WINDOW}).</>}>
+        bluf={<>Across {c.n} top-selling {n} products, the median selling price was {row.price} and the median listed affiliate commission was {row.commission}. {row.video} of the group's revenue came from videos and {row.live} from LIVE ({DATA_WINDOW}).<BenchmarksBlufExtra c={c} /></>}>
         <DataTable
           caption={`${n}: ${c.n} top-selling TikTok Shop US products, 30-day window ${DATA_WINDOW}`}
           head={["Metric", "Median", "Middle half (25th-75th percentile)"]}
@@ -139,6 +140,7 @@ function CategoryBenchmarks({ c }: { c: CategoryBenchmark }) {
         )}
       </Section>
       <Section title={`Selling ${n} on TikTok Shop: what to check`} bluf={categoryNote(c)}>
+        <WhatToCheckExtra c={c} />
         {(parent || kids.length > 0) && (
           <p className="text-[15px] text-[#55595F]">
             {parent && <>Part of <Link className="underline" to={href(categoryPath(parent.slug))}>{displayName(parent)}</Link>. </>}
@@ -148,6 +150,7 @@ function CategoryBenchmarks({ c }: { c: CategoryBenchmark }) {
           </p>
         )}
       </Section>
+      <ProfitabilitySection c={c} />
     </>
   );
 }
@@ -164,7 +167,9 @@ export default function ProfitCalculatorTool() {
     { name: "TikTok Shop profit calculator", path: PROFIT_TOOL_PATH },
     ...(category ? [{ name: displayName(category), path }] : []),
   ];
-  const faqs = category ? categoryFaqs(category) : PROFIT_TOOL_FAQS;
+  const faqs = category
+    ? categoryFaqs(category).map((f) => { const more = faqMore(category, f.q); return more ? { ...f, more } : f; })
+    : PROFIT_TOOL_FAQS;
   const h1 = category ? `${displayName(category)} Profit Calculator for TikTok Shop` : "TikTok Shop Profit Calculator";
 
   return (
@@ -223,7 +228,7 @@ export default function ProfitCalculatorTool() {
       <FaqBlock faqs={faqs} />
       <SourceList ids={["referralFees", "referralFeeUpdate2024", "affiliateCommission"]}
         extra={<li>Category figures: TikProfitPro product database snapshot, {BENCHMARKS.products.rows} top-selling TikTok Shop US products, sales window {DATA_WINDOW}; medians and quartiles computed by scripts/build-benchmarks.py. Products need at least $10,000 in 30-day sales; categories need at least {MIN_SAMPLE} products.</li>} />
-      <HubLinks current={PROFIT_TOOL_PATH} />
+      <HubLinks current={PROFIT_TOOL_PATH} lead={category ? hubLead(category) : undefined} />
     </ToolLayout>
   );
 }

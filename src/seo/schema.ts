@@ -3,7 +3,9 @@
 import { SITE, SITE_NAME, ORG_ID, OG_IMAGE, canonicalUrl } from "./site";
 
 export type JsonLd = Record<string, unknown>;
-export type Faq = { q: string; a: string };
+export type Faq = { q: string; a: string; more?: { text: string; label: string; path: string } };
+/** Full answer as plain text: the answer plus any "more" sentence, for structured data. */
+export const faqText = (f: Faq) => (f.more ? `${f.a} ${f.more.text} ${f.more.label}.` : f.a);
 export type Crumb = { name: string; path: string };
 
 export const organizationLd = (): JsonLd => ({
@@ -63,7 +65,7 @@ export const faqLd = (faqs: Faq[]): JsonLd => ({
   mainEntity: faqs.map((f) => ({
     "@type": "Question",
     name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
+    acceptedAnswer: { "@type": "Answer", text: faqText(f) },
   })),
 });
 
