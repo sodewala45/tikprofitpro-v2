@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Section } from "@/components/tools/parts";
 import { fmtInt, fmtMoney, shopProfit } from "@/lib/calculators";
-import { VERIFIED_REFERRAL_PCT } from "@/data/sources";
+import { SOURCES, VERIFIED_REFERRAL_PCT } from "@/data/sources";
 import { categoryDefaults, displayName, type CategoryBenchmark } from "@/data/categories";
 import { href } from "@/seo/site";
 
@@ -98,4 +98,110 @@ export function faqMore(c: CategoryBenchmark, q: string): { text: string; label:
 export function hubLead(c: CategoryBenchmark) {
   if (c.slug !== "beauty-personal-care") return undefined;
   return { path: "/tools/tiktok-shop-profit-calculator", label: "TikTok Shop profit calculator", blurb: "The profit calculator for all categories, if you sell outside beauty." };
+}
+
+/* ------------------------------------------------------------------ Cookware */
+
+const ExtA = ({ href: url, children }: { href: string; children: ReactNode }) => (
+  <a className="underline" href={url} target="_blank" rel="noopener">{children}</a>
+);
+
+/** Section heading override for "Selling {category} on TikTok Shop: what to check". */
+export function whatToCheckTitle(c: CategoryBenchmark): string | undefined {
+  if (c.slug === "cookware") return `Is ${displayName(c)} profitable on TikTok Shop?`;
+  return undefined;
+}
+
+/** Example numbers for the category's default calculator inputs. */
+function example(c: CategoryBenchmark) {
+  const d = categoryDefaults(c);
+  const r = shopProfit({ price: +d.price, supplierCost: +d.supplierCost, shipping: +d.shipping, referralPct: VERIFIED_REFERRAL_PCT, affiliatePct: +d.affiliatePct });
+  return { d, r };
+}
+
+/** Summary (BLUF) override for the "what to check" section. */
+export function WhatToCheckBluf({ c }: { c: CategoryBenchmark }) {
+  if (c.slug !== "cookware") return null;
+  const { r } = example(c);
+  return (
+    <>
+      In our sample, cookware sells at a higher median price than other kitchen groups: {fmtMoney(c.price.median ?? 0)}, with the middle half between {fmtMoney(c.price.p25 ?? 0)} and {fmtMoney(c.price.p75 ?? 0)}. A higher price gives fees and commissions more room before they eat the margin, which is why, on the calculator's example costs, cookware still clears {Math.floor(r.marginPct / 10) * 10}% margin after the {VERIFIED_REFERRAL_PCT}% referral fee and a creator commission.
+    </>
+  );
+}
+
+/** Body that replaces the "Part of {parent}" line, plus the cookware-only sections after it. */
+export function CookwareBody({ c }: { c: CategoryBenchmark }) {
+  if (c.slug !== "cookware") return null;
+  const rs = c.revenue_share_pct;
+  return (
+    <div className="space-y-4 text-[15px] leading-relaxed text-[#2A2C30]">
+      <p>
+        Cookware also leans on LIVE selling more than any other category here. Streams brought in {pct(rs.live)} of revenue, against {pct(rs.video)} from shoppable videos and just {pct(rs.mall)} from the Shop tab. If you sell cookware, plan for LIVE demos: that is where most of this category's revenue came from in the sample, so your affiliate commission budget has to work for creators who go live, not only for short videos.
+      </p>
+      <p>
+        The numbers support that: top cookware listings had a median of {fmtInt(c.creators_median ?? 0)} creators promoting each product and sold about {fmtInt(c.units_30d_median ?? 0)} units in 30 days, at a {pct(c.creator_conversion_pct_median)} creator conversion ratio. To compare cookware against other kitchen groups, see the{" "}
+        <A to="/tools/tiktok-shop-profit-calculator/kitchenware">kitchenware profit calculator</A> and the{" "}
+        <A to="/reports/tiktok-shop-profit-benchmarks">TikTok Shop profit benchmarks by category</A>, which cover every category with method and sources.
+      </p>
+      <p>
+        One caveat, the same one under the benchmark tables: these figures are a sample of {c.n} top-selling cookware products from a 30-day window. Typical, non-top listings will sell less than the {fmtMoney(c.revenue_30d.median ?? 0, 0)} median revenue shown.
+      </p>
+      <p>
+        If you want to see what is selling right now in other categories, the <A to="/trending">trending TikTok Shop products this week</A> page lists current US best sellers with an example margin check.
+      </p>
+    </div>
+  );
+}
+
+export function CookwareSections({ c }: { c: CategoryBenchmark }) {
+  if (c.slug !== "cookware") return null;
+  const { d, r } = example(c);
+  const price = +d.price;
+  const aff = +d.affiliatePct;
+  const cm = c.commission_pct;
+  const p75Commission = (price * (cm.p75 ?? 0)) / 100;
+  const afterFees = price - r.referralFee - r.affiliateCommission;
+  return (
+    <>
+      <Section id="fees-and-commissions" title="How TikTok Shop fees and commissions affect cookware margins">
+        <div className="space-y-4 text-[15px] leading-relaxed text-[#2A2C30]">
+          <p>Two numbers come off every cookware sale before you count profit: the TikTok referral fee and the affiliate commission.</p>
+          <p>
+            The referral fee is {VERIFIED_REFERRAL_PCT}% for most categories on TikTok Shop US, including cookware (<ExtA href={SOURCES.referralFees.url}>TikTok Shop US referral fees by category</ExtA>). The fee is calculated on the sale price plus any shipping the buyer pays, minus seller discounts, and payment processing is included, so there is no separate transaction fee. At the sample's {fmtMoney(price)} median price with free shipping, that is {fmtMoney(r.referralFee)} per unit. If a buyer pays shipping, the fee applies to that shipping too, which is one reason many sellers build shipping into the price. TikTok's <ExtA href={SOURCES.referralFeeUpdate2024.url}>referral fee updates</ExtA> also list a refund administration fee of 20% of the referral fee, capped at $5 per SKU, which adds to the cost of every return.
+          </p>
+          <p>
+            The affiliate commission is what you choose to pay creators. {cm.share_listed_pct === 100 ? `All ${c.n} products in the sample list` : `${cm.share_listed_pct}% of the products in the sample list`} an open commission, with a median of {pct(cm.median)} (middle half {pct(cm.p25)} to {pct(cm.p75)}). TikTok lets sellers set any rate from 1% to 80% (<ExtA href={SOURCES.affiliateCommission.url}>setting up affiliate collaborations</ExtA>). On a {fmtMoney(price)} sale, the default {aff}% here costs {fmtMoney(r.affiliateCommission)} per unit. Because cookware sells on LIVE more than any other category in our sample, your commission has to stay attractive enough for live creators while leaving margin: at {pct(cm.p75)} you would give up {fmtMoney(p75Commission)} on the same sale.
+          </p>
+          <p>
+            Run the two together on the defaults: {fmtMoney(price)} minus {fmtMoney(r.referralFee)} referral fee and {fmtMoney(r.affiliateCommission)} commission leaves about {fmtMoney(afterFees)} before your supplier cost and shipping. That is the amount your sourcing has to beat. To check what a creator earns at a given rate, use the <A to="/tools/tiktok-affiliate-commission-calculator">TikTok affiliate commission calculator</A>.
+          </p>
+        </div>
+      </Section>
+      <Section id="step-by-step" title="How to calculate cookware profit step by step">
+        <div className="space-y-4 text-[15px] leading-relaxed text-[#2A2C30]">
+          <p>
+            The calculator above runs this for you, and the general method works for any product in the <A to="/tools/tiktok-shop-profit-calculator">free TikTok Shop profit calculator</A>. With the default cookware inputs (a {fmtMoney(price)} price, {aff}% commission, and the example {fmtMoney(+d.supplierCost)} supplier cost and {fmtMoney(+d.shipping)} shipping, which you replace with your own):
+          </p>
+          <ol className="list-decimal space-y-2 pl-5">
+            <li>Start with the selling price: {fmtMoney(price)}, the sample median for cookware.</li>
+            <li>Subtract the {VERIFIED_REFERRAL_PCT}% referral fee: {fmtMoney(r.referralFee)} on this price.</li>
+            <li>Subtract the affiliate commission: {fmtMoney(r.affiliateCommission)} at {aff}%.</li>
+            <li>Subtract your supplier cost and shipping per unit from your own quote. The page publishes no supplier-cost benchmark, so use your real numbers.</li>
+            <li>Read the results: with the default inputs, net profit is {fmtMoney(r.netProfit)} per unit, a {r.marginPct.toFixed(1)}% margin, and a break-even ROAS of {r.breakEvenRoas != null ? r.breakEvenRoas.toFixed(2) : "-"}, the ad return you need before paid traffic stops losing money.</li>
+          </ol>
+          <p>If your margin lands much lower than that, check your supplier cost first, then your commission rate. All estimates are before sales tax and assume free shipping to the buyer.</p>
+        </div>
+      </Section>
+    </>
+  );
+}
+
+/** Full FAQ answer override, matched by question. */
+export function faqAnswer(c: CategoryBenchmark, q: string): string | undefined {
+  if (c.slug === "cookware" && q.startsWith("How do I calculate profit")) {
+    const { r } = example(c);
+    return `Subtract your supplier cost, shipping per unit, the ${VERIFIED_REFERRAL_PCT}% referral fee and the affiliate commission from the selling price. The calculator above does this with the cookware medians pre-filled: on the defaults, that works out to ${fmtMoney(r.netProfit)} net profit per unit, a ${r.marginPct.toFixed(1)}% margin and a ${r.breakEvenRoas != null ? r.breakEvenRoas.toFixed(2) : "-"} break-even ROAS. Use your own supplier quote: we do not publish a supplier-cost benchmark. The step-by-step walk-through above shows every line.`;
+  }
+  return undefined;
 }

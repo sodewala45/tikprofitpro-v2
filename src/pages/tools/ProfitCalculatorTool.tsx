@@ -7,7 +7,10 @@ import {
   Bluf, DataTable, EmbedCodeButton, FaqBlock, HubLinks, NumberField, ProductsCta, Section, SourceList, Stat,
 } from "@/components/tools/parts";
 import NotFound from "@/pages/NotFound";
-import { BenchmarksBlufExtra, ProfitabilitySection, WhatToCheckExtra, faqMore, hubLead } from "@/components/tools/CategoryExtras";
+import {
+  BenchmarksBlufExtra, CookwareBody, CookwareSections, ProfitabilitySection, WhatToCheckBluf, WhatToCheckExtra, faqAnswer, faqMore, hubLead,
+  whatToCheckTitle,
+} from "@/components/tools/CategoryExtras";
 import { fmtMoney, fmtPct, shopProfit } from "@/lib/calculators";
 import { VERIFIED_REFERRAL_PCT, SOURCES } from "@/data/sources";
 import {
@@ -139,9 +142,10 @@ function CategoryBenchmarks({ c }: { c: CategoryBenchmark }) {
           </p>
         )}
       </Section>
-      <Section title={`Selling ${n} on TikTok Shop: what to check`} bluf={categoryNote(c)}>
+      <Section title={whatToCheckTitle(c) ?? `Selling ${n} on TikTok Shop: what to check`} bluf={c.slug === "cookware" ? <WhatToCheckBluf c={c} /> : categoryNote(c)}>
         <WhatToCheckExtra c={c} />
-        {(parent || kids.length > 0) && (
+        <CookwareBody c={c} />
+        {c.slug !== "cookware" && (parent || kids.length > 0) && (
           <p className="text-[15px] text-[#55595F]">
             {parent && <>Part of <Link className="underline" to={href(categoryPath(parent.slug))}>{displayName(parent)}</Link>. </>}
             {kids.length > 0 && <>Narrower calculators: {kids.map((k, i) => (
@@ -151,6 +155,7 @@ function CategoryBenchmarks({ c }: { c: CategoryBenchmark }) {
         )}
       </Section>
       <ProfitabilitySection c={c} />
+      <CookwareSections c={c} />
     </>
   );
 }
@@ -168,7 +173,11 @@ export default function ProfitCalculatorTool() {
     ...(category ? [{ name: displayName(category), path }] : []),
   ];
   const faqs = category
-    ? categoryFaqs(category).map((f) => { const more = faqMore(category, f.q); return more ? { ...f, more } : f; })
+    ? categoryFaqs(category).map((f) => {
+        const a = faqAnswer(category, f.q) ?? f.a;
+        const more = faqMore(category, f.q);
+        return more ? { ...f, a, more } : { ...f, a };
+      })
     : PROFIT_TOOL_FAQS;
   const h1 = category ? `${displayName(category)} Profit Calculator for TikTok Shop` : "TikTok Shop Profit Calculator";
 
