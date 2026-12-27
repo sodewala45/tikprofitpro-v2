@@ -78,7 +78,10 @@ export function FaqBlock({ faqs, title = "Frequently asked questions" }: { faqs:
               <h3 className="text-[16px] font-medium">{f.q}</h3>
               <span aria-hidden className="text-xl leading-none text-[#6B6F76] transition-transform group-open:rotate-45">+</span>
             </summary>
-            <p className="pb-4 text-[15px] leading-relaxed text-[#55595F]">{f.a}</p>
+            <p className="pb-4 text-[15px] leading-relaxed text-[#55595F]">
+              {f.a}
+              {f.more && <>{" "}{f.more.text}{" "}<Link to={href(f.more.path)} className="underline">{f.more.label}</Link>.</>}
+            </p>
           </details>
         ))}
       </div>
@@ -135,11 +138,17 @@ export const TOOL_LINKS: { path: string; label: string; blurb: ReactNode }[] = [
 ];
 
 /** Hub-and-spoke internal links: every calculator, the category pages, the report and the blog. */
-export function HubLinks({ current }: { current: string }) {
+export function HubLinks({ current, lead }: { current: string; lead?: { path: string; label: string; blurb: ReactNode } }) {
   return (
     <section className="mt-16 rounded-2xl border border-[#E9E9EC] p-6" aria-labelledby="hub-title">
       <h2 id="hub-title" className="text-[20px] font-semibold tracking-[-0.02em]">More free TikTok Shop tools and guides</h2>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        {lead && (
+          <li>
+            <Link to={href(lead.path)} className="font-medium text-[#0B0B0C] underline-offset-2 hover:underline">{lead.label}</Link>
+            <span className="block text-[13px] mk-muted">{lead.blurb}</span>
+          </li>
+        )}
         {TOOL_LINKS.filter((t) => t.path !== current).map((t) => (
           <li key={t.path}>
             <Link to={href(t.path)} className="font-medium text-[#0B0B0C] underline-offset-2 hover:underline">{t.label}</Link>
