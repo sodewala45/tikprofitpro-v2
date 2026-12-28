@@ -8,7 +8,7 @@ import {
 } from "@/components/tools/parts";
 import NotFound from "@/pages/NotFound";
 import {
-  BenchmarksBlufExtra, CookwareBody, CookwareSections, ProfitabilitySection, WhatToCheckBluf, WhatToCheckExtra, faqAnswer, faqMore, hubLead,
+  BenchmarksBlufExtra, BenchmarksCaptionExtra, CookwareBody, CookwareSections, ProfitabilitySection, WhatToCheckBluf, WhatToCheckExtra, faqAnswer, faqMore, faqNode, hubLead, productsCtaExtra,
   whatToCheckTitle,
 } from "@/components/tools/CategoryExtras";
 import { fmtMoney, fmtPct, shopProfit } from "@/lib/calculators";
@@ -116,7 +116,7 @@ function CategoryBenchmarks({ c }: { c: CategoryBenchmark }) {
       <Section id="benchmarks" title={`${n} benchmarks on TikTok Shop`}
         bluf={<>Across {c.n} top-selling {n} products, the median selling price was {row.price} and the median listed affiliate commission was {row.commission}. {row.video} of the group's revenue came from videos and {row.live} from LIVE ({DATA_WINDOW}).<BenchmarksBlufExtra c={c} /></>}>
         <DataTable
-          caption={`${n}: ${c.n} top-selling TikTok Shop US products, 30-day window ${DATA_WINDOW}`}
+          caption={<>{`${n}: ${c.n} top-selling TikTok Shop US products, 30-day window ${DATA_WINDOW}`}<BenchmarksCaptionExtra c={c} /></>}
           head={["Metric", "Median", "Middle half (25th-75th percentile)"]}
           rows={[
             ["Average selling price", row.price, row.priceRange],
@@ -142,7 +142,7 @@ function CategoryBenchmarks({ c }: { c: CategoryBenchmark }) {
           </p>
         )}
       </Section>
-      <Section title={whatToCheckTitle(c) ?? `Selling ${n} on TikTok Shop: what to check`} bluf={c.slug === "cookware" ? <WhatToCheckBluf c={c} /> : categoryNote(c)}>
+      <Section title={whatToCheckTitle(c) ?? `Selling ${n} on TikTok Shop: what to check`} bluf={c.slug === "cookware" || c.slug === "cutlery-tableware" ? <WhatToCheckBluf c={c} /> : categoryNote(c)}>
         <WhatToCheckExtra c={c} />
         <CookwareBody c={c} />
         {c.slug !== "cookware" && (parent || kids.length > 0) && (
@@ -176,7 +176,8 @@ export default function ProfitCalculatorTool() {
     ? categoryFaqs(category).map((f) => {
         const a = faqAnswer(category, f.q) ?? f.a;
         const more = faqMore(category, f.q);
-        return more ? { ...f, a, more } : { ...f, a };
+        const node = faqNode(category, f.q);
+        return { ...f, a, ...(more ? { more } : {}), ...(node ? { node } : {}) };
       })
     : PROFIT_TOOL_FAQS;
   const h1 = category ? `${displayName(category)} Profit Calculator for TikTok Shop` : "TikTok Shop Profit Calculator";
@@ -195,7 +196,7 @@ export default function ProfitCalculatorTool() {
           : <>Enter your selling price, supplier cost, shipping and creator commission to see net profit per unit, profit margin and break-even ROAS after TikTok Shop's {VERIFIED_REFERRAL_PCT}% US referral fee. Free, no sign-up, updates as you type.</>}
       </Bluf>
       <Calculator key={path} category={category} />
-      <ProductsCta />
+      <ProductsCta extra={category ? productsCtaExtra(category) : undefined} />
 
       {category ? <CategoryBenchmarks c={category} /> : (
         <>

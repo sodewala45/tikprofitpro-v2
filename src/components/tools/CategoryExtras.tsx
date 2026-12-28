@@ -31,6 +31,7 @@ export function BenchmarksBlufExtra({ c }: { c: CategoryBenchmark }) {
 
 /** Extra checklist under "Selling {category} on TikTok Shop: what to check". */
 export function WhatToCheckExtra({ c }: { c: CategoryBenchmark }) {
+  if (c.slug === "cutlery-tableware") return <CutleryWhatToCheck c={c} />;
   if (c.slug !== "beauty-personal-care") return null;
   const rs = c.revenue_share_pct;
   const cm = c.commission_pct;
@@ -121,6 +122,7 @@ function example(c: CategoryBenchmark) {
 
 /** Summary (BLUF) override for the "what to check" section. */
 export function WhatToCheckBluf({ c }: { c: CategoryBenchmark }) {
+  if (c.slug === "cutlery-tableware") return <>Three costs to build into your price for this category:</>;
   if (c.slug !== "cookware") return null;
   const { r } = example(c);
   return (
@@ -202,6 +204,77 @@ export function faqAnswer(c: CategoryBenchmark, q: string): string | undefined {
   if (c.slug === "cookware" && q.startsWith("How do I calculate profit")) {
     const { r } = example(c);
     return `Subtract your supplier cost, shipping per unit, the ${VERIFIED_REFERRAL_PCT}% referral fee and the affiliate commission from the selling price. The calculator above does this with the cookware medians pre-filled: on the defaults, that works out to ${fmtMoney(r.netProfit)} net profit per unit, a ${r.marginPct.toFixed(1)}% margin and a ${r.breakEvenRoas != null ? r.breakEvenRoas.toFixed(2) : "-"} break-even ROAS. Use your own supplier quote: we do not publish a supplier-cost benchmark. The step-by-step walk-through above shows every line.`;
+  }
+  return undefined;
+}
+
+/* ------------------------------------------------------- Cutlery & Tableware */
+
+/** Sentence ending for the products CTA under the calculator (replaces its final period). */
+export function productsCtaExtra(c: CategoryBenchmark): ReactNode | undefined {
+  if (c.slug !== "cutlery-tableware") return undefined;
+  return (
+    <>
+      , or check <Link className="underline" to={href("/trending")}>trending TikTok Shop products this week</Link>.
+    </>
+  );
+}
+
+/** Text appended to the benchmarks table caption. */
+export function BenchmarksCaptionExtra({ c }: { c: CategoryBenchmark }) {
+  if (c.slug !== "cutlery-tableware") return null;
+  return (
+    <>
+      . Want the same figures for every category? See the{" "}
+      <A to="/reports/tiktok-shop-profit-benchmarks">TikTok Shop profit benchmarks report</A>.
+    </>
+  );
+}
+
+function CutleryWhatToCheck({ c }: { c: CategoryBenchmark }) {
+  const d = categoryDefaults(c);
+  const cm = c.commission_pct;
+  const rs = c.revenue_share_pct;
+  const price = c.price.median ?? 0;
+  const commission = (price * (cm.median ?? 0)) / 100;
+  return (
+    <div className="space-y-4 text-[15px] leading-relaxed text-[#2A2C30]">
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong>Packaging and breakage.</strong> Tableware sets are heavy and breakable, so add packaging and a breakage allowance to your shipping cost before you price. If, for example, one order in twenty arrives broken, that cost belongs in the per-unit math, not in a surprise at the end of the month.
+        </li>
+        <li>
+          <strong>Creator commissions.</strong> In our sample, {pct(cm.share_listed_pct)} of the {c.n} top products list an open affiliate commission, with a median of {pct(cm.median)} among those (middle half {pct(cm.p25)} to {pct(cm.p75)}). At the category's {fmtMoney(price)} median price, a {pct(cm.median)} commission is about {fmtMoney(commission)} per sale, close to half the calculator's example {fmtMoney(+d.shipping)} shipping cost. TikTok lets sellers set any rate from 1% to 80% (<ExtA href={SOURCES.affiliateCommission.url}>affiliate collaboration setup</ExtA>).
+        </li>
+        <li>
+          <strong>Where the revenue comes from.</strong> {pct(rs.video)} of the sample's revenue came from shoppable videos and {pct(rs.live)} from LIVE, so put most of your creator budget behind video creators, with LIVE as the smaller channel.
+        </li>
+      </ul>
+      <p>
+        Fees are TikTok's, not ours: the {VERIFIED_REFERRAL_PCT}% referral fee applies to the sale price plus any shipping the buyer pays, minus seller discounts (<ExtA href={SOURCES.referralFees.url}>TikTok Shop referral fees by category</ExtA>).
+      </p>
+    </div>
+  );
+}
+
+/** FAQ answers rendered with source links (plain `a` text still goes to JSON-LD). */
+export function faqNode(c: CategoryBenchmark, q: string): ReactNode | undefined {
+  if (c.slug !== "cutlery-tableware") return undefined;
+  const cm = c.commission_pct;
+  if (q.startsWith("What affiliate commission")) {
+    return (
+      <>
+        {cm.share_listed_pct}% of the {c.n} products listed an open affiliate commission. Among those, the median was {cm.median}% (middle half {cm.p25}% to {cm.p75}%). TikTok lets sellers set any rate from 1% to 80% when{" "}
+        <ExtA href={SOURCES.affiliateCommission.url}>setting up affiliate collaborations</ExtA>.
+      </>
+    );
+  }
+  if (q.startsWith("What fee does TikTok Shop charge")) {
+    return (
+      <>
+        TikTok Shop US charges a {VERIFIED_REFERRAL_PCT}% referral fee on most categories, including this one, calculated on the sale price plus any shipping the buyer pays, minus seller discounts (<ExtA href={SOURCES.referralFees.url}>referral fees by category</ExtA>). Payment processing is included; there is no separate transaction fee.
+      </>
+    );
   }
   return undefined;
 }
