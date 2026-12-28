@@ -10,7 +10,7 @@ export const PRICING_COPY: PageCopy = {
     {
       h: "Which TikProfitPro plan is right for you?",
       p: [
-        "Start on the Free plan if you are testing TikTok Shop or want to see how the product research works. You get the top 10 trending products with virality scores, 5 sourcing credits a month and the full profit calculator, with no card needed.",
+        "Start on the Free plan if you are testing TikTok Shop or want to see how the product research works. You get the top 10 trending products with virality scores, 5 sourcing credits a month and the full profit calculator.",
         "Pro at $39 a month is built for sellers who list new products every week. It unlocks the full list of trending products, product search and 50 sourcing credits a month, so you can check suppliers and margins for every product you are thinking about.",
         "Ultimate at $99 a month suits teams and agencies that source in volume. It includes everything in Pro, 120 sourcing credits a month, priority support and early access to new features.",
       ],

@@ -28,9 +28,9 @@ const crumbs = (name: string, path: string) => breadcrumbLd([{ name: "Home", pat
 
 export const STATIC_ROUTES: Record<string, RouteSeo> = {
   "/": {
-    title: "E-commerce Product Research Tools & TikTok Shop Product Finder | TikProfitPro",
+    title: "E-commerce Product Research Tools for TikTok Shop Sellers",
     description:
-      "An e-commerce product research tool built for TikTok Shop sellers: find trending products before they peak, check margin after the 6% fee and match Alibaba suppliers. Free plan; Pro $39/mo.",
+      "Find trending TikTok Shop products, check your margin after the 6% fee and match Alibaba suppliers. Free plan available; Pro is $39/mo for the full list.",
     priority: 1.0,
     changefreq: "daily",
     jsonLd: () => [organizationLd(), websiteLd(), productAppLd(), faqLd(HOME_FAQS)],
