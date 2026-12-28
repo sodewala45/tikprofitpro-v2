@@ -68,9 +68,9 @@ export const STATIC_ROUTES: Record<string, RouteSeo> = {
     jsonLd: () => [crumbs("Where to source", "/suppliers"), faqLd(SUPPLIERS_COPY.faqs)],
   },
   "/calculator": {
-    title: "In-App TikTok Shop Margin Calculator | TikProfitPro",
+    title: "TikTok shop discount calculator with fee breakdown",
     description:
-      "Work out profit per order inside your TikProfitPro dashboard: selling price, product cost, shipping, TikTok referral fee, creator commission and ad spend.",
+      "Calculate exact earnings using this tiktok shop discount calculator featuring itemized platform fees, shipping costs, and promo margins.",
     priority: 0.5,
     changefreq: "monthly",
     canonicalPath: "/tools/tiktok-shop-profit-calculator",
