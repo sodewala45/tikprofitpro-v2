@@ -36,9 +36,9 @@ export const STATIC_ROUTES: Record<string, RouteSeo> = {
     jsonLd: () => [organizationLd(), websiteLd(), productAppLd(), faqLd(HOME_FAQS)],
   },
   "/pricing": {
-    title: "TikProfitPro Pricing: Free Plan and Pro at $39 a Month",
+    title: "TikTok Pro cost is $39 per month with a free option",
     description:
-      "TikProfitPro plans: start free with the top 10 trending TikTok Shop products, or go Pro at $39/mo for the full list, product search and sourcing credits.",
+      "Compare the TikTok pro cost options including a free starting plan and the $39 monthly pro tier that adds full product search access.",
     priority: 0.9,
     changefreq: "monthly",
     jsonLd: () => [productAppLd(), crumbs("Pricing", "/pricing"), faqLd(PRICING_COPY.faqs)],
