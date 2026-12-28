@@ -42,7 +42,7 @@ export function Section({ id, title, bluf, children }: { id?: string; title: str
   );
 }
 
-export function DataTable({ caption, head, rows, note }: { caption: string; head: string[]; rows: (string | number)[][]; note?: ReactNode }) {
+export function DataTable({ caption, head, rows, note }: { caption: ReactNode; head: string[]; rows: (string | number)[][]; note?: ReactNode }) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-[#E9E9EC]">
       <table className="w-full min-w-[560px] text-left text-[14px]">
@@ -79,7 +79,7 @@ export function FaqBlock({ faqs, title = "Frequently asked questions" }: { faqs:
               <span aria-hidden className="text-xl leading-none text-[#6B6F76] transition-transform group-open:rotate-45">+</span>
             </summary>
             <p className="pb-4 text-[15px] leading-relaxed text-[#55595F]">
-              {f.a}
+              {f.node ?? f.a}
               {f.more && <>{" "}{f.more.text}{" "}<Link to={href(f.more.path)} className="underline">{f.more.label}</Link>.</>}
             </p>
           </details>
@@ -117,11 +117,11 @@ export function Stat({ label, value, tone }: { label: string; value: string; ton
 }
 
 /** CTA to the product list. Copy is deliberately non-numeric: the live product count is not verified here. */
-export function ProductsCta() {
+export function ProductsCta({ extra }: { extra?: ReactNode } = {}) {
   return (
     <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-[#0B0B0C] p-5 text-white sm:flex-row sm:items-center sm:justify-between">
       <p className="text-[15px] leading-snug">
-        <strong className="font-semibold">Need a product to run the numbers on?</strong> Browse trending TikTok Shop products with supplier links and margin estimates.
+        <strong className="font-semibold">Need a product to run the numbers on?</strong>{extra ? <> Browse trending TikTok Shop products with supplier links and margin estimates{extra}</> : " Browse trending TikTok Shop products with supplier links and margin estimates."}
       </p>
       <Link to="/products" className="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-white px-5 text-[14px] font-medium text-[#0B0B0C] hover:bg-white/90">
         Browse trending products
