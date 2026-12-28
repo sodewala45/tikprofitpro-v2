@@ -81,7 +81,7 @@ const Landing = () => {
                 </motion.p>
                 <motion.div variants={fade} className="mt-7 flex flex-wrap items-center gap-3">
                   <Link to="/pricing#free" className="mk-btn-primary">Try it free</Link>
-                  <Link to="/calculator" className="mk-btn-secondary">Profit calculator</Link>
+                  <Link to="/tools/tiktok-shop-profit-calculator/" className="mk-btn-secondary">Profit calculator</Link>
                 </motion.div>
                 <motion.p variants={fade} className="mt-4 text-[13px] mk-muted">Free plan, no card required.</motion.p>
               </div>
@@ -193,8 +193,8 @@ const Landing = () => {
             <div>
               <p className="text-[14px] font-medium text-[#0B0B0C]">01 · Check the numbers</p>
               <h3 className="mk-h2 mt-4">Know your real margin before you spend a dollar</h3>
-              <p className="mk-lead mt-5 max-w-[480px]">Most "winning products" stop winning once you add the fees. Every margin includes TikTok's 6% referral fee, creator commission, shipping and ad cost. Run the numbers first with the <Link to="/tools/tiktok-shop-profit-calculator">free TikTok Shop profit calculator</Link>, or open the built-in one below.</p>
-              <Link to="/calculator" className="mt-7 inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0B0B0C] hover:underline">Open the calculator <ArrowRight className="h-4 w-4" /></Link>
+              <p className="mk-lead mt-5 max-w-[480px]">Most "winning products" stop winning once you add the fees. Every margin includes TikTok's 6% referral fee, creator commission, shipping and ad cost. Run the numbers first with the <Link to="/tools/tiktok-shop-profit-calculator/">free TikTok Shop profit calculator</Link>, or open the built-in one below.</p>
+              <Link to="/tools/tiktok-shop-profit-calculator/" className="mt-7 inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0B0B0C] hover:underline">Open the calculator <ArrowRight className="h-4 w-4" /></Link>
             </div>
             <div className="mk-soft rounded-[28px] p-6 md:p-10">
               <div className="mk-card p-6">

@@ -183,7 +183,7 @@ export function CookwareSections({ c }: { c: CategoryBenchmark }) {
       <Section id="step-by-step" title="How to calculate cookware profit step by step">
         <div className="space-y-4 text-[15px] leading-relaxed text-[#2A2C30]">
           <p>
-            The calculator above runs this for you, and the general method works for any product in the <A to="/tools/tiktok-shop-profit-calculator">free TikTok Shop profit calculator</A>. With the default cookware inputs (a {fmtMoney(price)} price, {aff}% commission, and the example {fmtMoney(+d.supplierCost)} supplier cost and {fmtMoney(+d.shipping)} shipping, which you replace with your own):
+            The calculator above runs this for you, and the general method works for any product in the <A to="/tools/tiktok-shop-profit-calculator/">free TikTok Shop profit calculator</A>. With the default cookware inputs (a {fmtMoney(price)} price, {aff}% commission, and the example {fmtMoney(+d.supplierCost)} supplier cost and {fmtMoney(+d.shipping)} shipping, which you replace with your own):
           </p>
           <ol className="list-decimal space-y-2 pl-5">
             <li>Start with the selling price: {fmtMoney(price)}, the sample median for cookware.</li>
