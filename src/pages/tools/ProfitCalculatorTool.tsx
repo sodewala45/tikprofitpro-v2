@@ -47,6 +47,12 @@ export const PROFIT_TOOL_FAQS: Faq[] = [
 export const PROFIT_TOOL_DESCRIPTION =
   "Free calculator for TikTok Shop US sellers: net profit per unit, profit margin and break-even ROAS after the 6% referral fee, shipping and affiliate commission.";
 
+/** Worked ad-spend example (illustrative inputs, stated in the text). */
+const AD_EX = (() => {
+  const price = 29.99, cost = 7.5;
+  return { price, cost, r: shopProfit({ price, supplierCost: cost, shipping: 5, referralPct: VERIFIED_REFERRAL_PCT, affiliatePct: 10 }) };
+})();
+
 function commissionExtremes() {
   const top = CATEGORIES.filter((c) => c.level === 1 && c.commission_pct.median != null)
     .sort((a, b) => (b.commission_pct.median ?? 0) - (a.commission_pct.median ?? 0));
@@ -208,6 +214,23 @@ export default function ProfitCalculatorTool() {
               <li>Net profit per unit = price - supplier cost - shipping - referral fee - commission.</li>
               <li>Profit margin = net profit / price. Break-even ROAS = price / net profit.</li>
             </ol>
+            <p className="mt-4 text-[15px] text-[#2A2C30]">
+              <a className="underline" href="/templates/tiktok-shop-profit-calculator-template.csv" download>Download the free TikTok Shop profit spreadsheet template</a> (CSV, opens in Excel or Google Sheets). It has the same formulas as this calculator, three worked rows and a column for ad spend per order.
+            </p>
+          </Section>
+          <Section id="ad-spend" title="How much profit is left after TikTok ads?"
+            bluf={<>Ads come out of net profit. At {fmtMoney(AD_EX.price)} with a {fmtMoney(AD_EX.cost)} supplier cost, $5 shipping, {VERIFIED_REFERRAL_PCT}% fee and 10% commission, each sale keeps {fmtMoney(AD_EX.r.netProfit)} before ads, so break-even ROAS is {AD_EX.r.breakEvenRoas?.toFixed(2)}. At a ROAS of 3 you spend {fmtMoney(AD_EX.price / 3)} per order and keep {fmtMoney(AD_EX.r.netProfit - AD_EX.price / 3)}.</>}>
+            <DataTable caption="Profit per order at different ROAS (example inputs above)" head={["ROAS", "Ad spend per order", "Profit per order after ads", "Margin after ads"]}
+              rows={[2, 3, 4, 6].map((roas) => {
+                const ad = AD_EX.price / roas;
+                const left = AD_EX.r.netProfit - ad;
+                return [String(roas), fmtMoney(ad), fmtMoney(left), fmtPct((left / AD_EX.price) * 100)];
+              })}
+              note={<>ROAS = revenue from ads / ad spend. Below the break-even ROAS every ad-driven order loses money.</>} />
+          </Section>
+          <Section id="gross-margin" title="What is gross margin vs net margin on TikTok Shop?"
+            bluf={<>Gross margin is the selling price minus what the product costs you (supplier cost and shipping), divided by price. Net margin also takes off TikTok's {VERIFIED_REFERRAL_PCT}% referral fee, creator commission and ads. In the example above, gross margin is {fmtPct(((AD_EX.price - AD_EX.cost - 5) / AD_EX.price) * 100)} and net margin before ads is {fmtPct(AD_EX.r.marginPct)}.</>}>
+            <p className="text-[15px] text-[#2A2C30]">Use gross margin to compare suppliers and net margin to decide whether a product can pay for creators and ads. This calculator shows net margin.</p>
           </Section>
           <Section id="fees" title="TikTok Shop fees for US sellers in 2026"
             bluf={<>TikTok Shop's own US fee table, updated December 1, 2026, lists a {VERIFIED_REFERRAL_PCT}% referral fee for most categories and 5% for select fine jewelry and Pre-Owned. Reports of an 8% rate are not backed by that table; check your settlement statement for the rate you actually pay.</>}>

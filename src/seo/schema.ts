@@ -16,6 +16,11 @@ export const organizationLd = (): JsonLd => ({
   url: `${SITE}/`,
   logo: `${SITE}/tikprofitpro_logo.svg`,
   email: "support@tikprofitpro.shop",
+  founder: {
+    "@type": "Person",
+    name: "Muhammad Arif Suriwala",
+    sameAs: ["https://www.linkedin.com/in/sodewala"],
+  },
 });
 
 export const websiteLd = (): JsonLd => ({
