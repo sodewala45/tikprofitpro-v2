@@ -25,6 +25,7 @@ const COLS: { title: string; links: { label: string; to: string; external?: bool
     { label: "Terms", to: "/terms/" },
     { label: "Refund policy", to: "/refund/" },
     { label: "Contact support", to: "mailto:support@tikprofitpro.shop", external: true },
+    { label: "Follow us on LinkedIn", to: "https://www.linkedin.com/company/tikprofitpro", external: true },
   ]},
 ];
 
@@ -49,7 +50,7 @@ export default function Footer({ variant = "dark" }: { variant?: "light" | "dark
               {col.links.map((l) => (
                 <li key={l.label}>
                   {l.external || l.to.startsWith("/#") ? (
-                    <a href={l.to} className={`text-[14px] transition-colors ${c.link}`}>{l.label}</a>
+                    <a href={l.to} {...(l.to.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`text-[14px] transition-colors ${c.link}`}>{l.label}</a>
                   ) : (
                     <Link to={l.to} className={`text-[14px] transition-colors ${c.link}`}>{l.label}</Link>
                   )}

@@ -16,6 +16,7 @@ export const organizationLd = (): JsonLd => ({
   url: `${SITE}/`,
   logo: `${SITE}/tikprofitpro_logo.svg`,
   email: "support@tikprofitpro.shop",
+  sameAs: ["https://www.linkedin.com/company/tikprofitpro"],
   founder: {
     "@type": "Person",
     name: "Muhammad Arif Suriwala",
