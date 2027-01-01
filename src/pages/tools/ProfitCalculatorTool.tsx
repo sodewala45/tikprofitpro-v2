@@ -28,7 +28,7 @@ export const PROFIT_TOOL_FAQS: Faq[] = [
   },
   {
     q: "What is the TikTok Shop referral fee in 2026?",
-    a: `TikTok Shop's US category table (updated 12/01/2026) lists ${VERIFIED_REFERRAL_PCT}% for most categories and 5% for five fine-jewelry sub-categories and Pre-Owned items. The fee is charged on the sale price plus shipping paid by the buyer, minus seller discounts. Until December 31, 2026, a 2.9% rate applies to the part of a sale above a threshold in listed high-value categories.`,
+    a: `TikTok Shop's US category table (updated 12/01/2026) lists ${VERIFIED_REFERRAL_PCT}% for most categories and 5% for five fine-jewelry sub-categories and Pre-Owned items. The fee is charged on the sale price plus shipping paid by the buyer, minus seller discounts. A temporary 2.9% rate on the part of a sale above a threshold in listed high-value categories ran Oct 30 to Dec 31, 2026 and has ended.`,
   },
   {
     q: "Did TikTok Shop raise the referral fee to 8%?",
@@ -239,7 +239,7 @@ export default function ProfitCalculatorTool() {
                 ["Most categories (beauty, home, kitchen, pets, electronics, fashion...)", `${VERIFIED_REFERRAL_PCT}%`],
                 ["Jewelry: diamond, gold, jade, platinum/carat gold, ruby/sapphire/emerald", "5%"],
                 ["All Pre-Owned categories", "5%"],
-                ["Listed high-value categories, portion above the threshold (until Dec 31, 2026)", "2.9%"],
+                ["Listed high-value categories, portion above the threshold (temporary rate ran Oct 30 to Dec 31, 2026 and has ended)", "2.9% (ended)"],
               ]}
               note={<>Refunds: TikTok keeps a refund administration fee of 20% of the referral fee, capped at $5 per SKU (<a className="underline" href={SOURCES.referralFeeUpdate2024.url} target="_blank" rel="noopener">source</a>).</>} />
           </Section>

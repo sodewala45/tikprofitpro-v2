@@ -9,7 +9,7 @@ export const SOURCES = {
     id: "referralFees",
     label: "TikTok Shop Seller University (US): TikTok Shop Referral Fees by Category, updated 12/01/2026",
     url: "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
-    note: "6% for most categories; 5% for five fine-jewelry sub-categories and Pre-Owned. Fee base = net sales - seller discount + customer-paid shipping. A temporary 2.9% tier applies above a threshold in listed high-value categories until Dec 31, 2026.",
+    note: "6% for most categories; 5% for five fine-jewelry sub-categories and Pre-Owned. Fee base = net sales - seller discount + customer-paid shipping. A temporary 2.9% tier above a threshold in listed high-value categories ran Oct 30 to Dec 31, 2026 and has ended.",
   },
   referralFeeUpdate2024: {
     id: "referralFeeUpdate2024",

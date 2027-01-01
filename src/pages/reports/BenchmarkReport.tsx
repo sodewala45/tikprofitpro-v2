@@ -112,7 +112,7 @@ export default function BenchmarkReport() {
           rows={[
             ["Referral fee, most categories", `${VERIFIED_REFERRAL_PCT}%`, "Since April 1, 2024; base includes buyer-paid shipping"],
             ["Referral fee, select fine jewelry and Pre-Owned", "5%", "Diamond, gold, jade, platinum/carat gold, ruby/sapphire/emerald"],
-            ["High-value tier (listed categories)", "2.9%", "Only on the part of a sale above the category threshold, Oct 30 - Dec 31, 2026"],
+            ["High-value tier (listed categories)", "2.9% (ended)", "Ran Oct 30 to Dec 31, 2026 and has ended; applied only to the part of a sale above the category threshold"],
             ["Refund administration fee", "20% of the referral fee", "Capped at $5 per SKU since May 15, 2025"],
             ["Affiliate commission", "1% - 80%", "Set by the seller; paid only on creator-attributed orders"],
           ]} />
