@@ -53,6 +53,21 @@ const AD_EX = (() => {
   return { price, cost, r: shopProfit({ price, supplierCost: cost, shipping: 5, referralPct: VERIFIED_REFERRAL_PCT, affiliatePct: 10 }) };
 })();
 
+/** Price that leaves `target` dollars per order before ads, at the worked example's costs. */
+function targetPrice(target: number) {
+  return (AD_EX.cost + 5 + target) / (1 - VERIFIED_REFERRAL_PCT / 100 - 0.1);
+}
+
+/** The worked example with a seller-funded discount of `pct`%. */
+function discounted(pct: number) {
+  return shopProfit({ price: AD_EX.price * (1 - pct / 100), supplierCost: AD_EX.cost, shipping: 5, referralPct: VERIFIED_REFERRAL_PCT, affiliatePct: 10 });
+}
+
+const BUNDLE = (() => {
+  const price = 49.99;
+  return { price, r: shopProfit({ price, supplierCost: 7.5 * 2, shipping: 6, referralPct: VERIFIED_REFERRAL_PCT, affiliatePct: 10 }) };
+})();
+
 function commissionExtremes() {
   const top = CATEGORIES.filter((c) => c.level === 1 && c.commission_pct.median != null)
     .sort((a, b) => (b.commission_pct.median ?? 0) - (a.commission_pct.median ?? 0));
@@ -227,6 +242,22 @@ export default function ProfitCalculatorTool() {
                 return [String(roas), fmtMoney(ad), fmtMoney(left), fmtPct((left / AD_EX.price) * 100)];
               })}
               note={<>ROAS = revenue from ads / ad spend. Below the break-even ROAS every ad-driven order loses money.</>} />
+          </Section>
+          <Section id="target-profit" title="What price do I need for a target profit or margin?"
+            bluf={<>Work backwards from the profit you want: price = (supplier cost + shipping + target profit) / (1 - referral fee % - commission %). With the example costs ({fmtMoney(AD_EX.cost)} supplier, $5 shipping, {VERIFIED_REFERRAL_PCT}% fee, 10% commission), keeping $10 per order before ads needs a price of {fmtMoney(targetPrice(10))}.</>}>
+            <DataTable caption="Price needed for a target profit per order (example costs above, before ads)" head={["Target profit per order", "Price needed", "Net margin at that price"]}
+              rows={[5, 10, 15].map((t) => { const p = targetPrice(t); return [fmtMoney(t), fmtMoney(p), fmtPct((t / p) * 100)]; })}
+              note={<>For a target margin instead of a dollar amount: price = (supplier cost + shipping) / (1 - referral fee % - commission % - target margin %). A 30% net margin on these costs needs {fmtMoney((AD_EX.cost + 5) / (1 - VERIFIED_REFERRAL_PCT / 100 - 0.1 - 0.3))}.</>} />
+          </Section>
+          <Section id="discounts" title="How do seller discounts change TikTok Shop profit?"
+            bluf={<>A discount you fund comes straight out of profit, because your costs stay the same. TikTok charges its referral fee on the price after seller discounts, so the fee shrinks a little, but not enough to offset it. On the {fmtMoney(AD_EX.price)} example, a 20% discount cuts profit per order from {fmtMoney(AD_EX.r.netProfit)} to {fmtMoney(discounted(20).netProfit)}.</>}>
+            <DataTable caption="Profit per order at different seller discounts (example inputs above, before ads)" head={["Discount", "Price paid", "Profit per order", "Net margin"]}
+              rows={[0, 10, 20, 30].map((d) => { const r = discounted(d); return [`${d}%`, fmtMoney(AD_EX.price * (1 - d / 100)), fmtMoney(r.netProfit), fmtPct(r.marginPct)]; })}
+              note={<>Platform-funded coupons work differently: TikTok pays for them, so they don't lower your payout. Check the promotion type in Seller Center before you price a campaign.</>} />
+          </Section>
+          <Section id="bundles" title="Are bundles more profitable on TikTok Shop?"
+            bluf={<>Often, yes, because one shipping label covers several units. A 2-pack of the example product at {fmtMoney(BUNDLE.price)} with one $6 label keeps {fmtMoney(BUNDLE.r.netProfit)} per order, versus {fmtMoney(AD_EX.r.netProfit)} for a single unit, while the buyer pays less per unit than buying two.</>}>
+            <p className="text-[15px] text-[#2A2C30]">To check your own bundle, enter the bundle price as the selling price, the combined supplier cost of every unit, and the shipping cost of the single package in the calculator above.</p>
           </Section>
           <Section id="gross-margin" title="What is gross margin vs net margin on TikTok Shop?"
             bluf={<>Gross margin is the selling price minus what the product costs you (supplier cost and shipping), divided by price. Net margin also takes off TikTok's {VERIFIED_REFERRAL_PCT}% referral fee, creator commission and ads. In the example above, gross margin is {fmtPct(((AD_EX.price - AD_EX.cost - 5) / AD_EX.price) * 100)} and net margin before ads is {fmtPct(AD_EX.r.marginPct)}.</>}>

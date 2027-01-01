@@ -47,7 +47,7 @@ export default function EngagementRateTool() {
     <ToolLayout crumbs={[{ name: "Home", path: "/" }, { name: "Free tools", path: "/tools" }, { name: "Engagement rate calculator", path: ENGAGEMENT_PATH }]}>
       <ToolHead path={ENGAGEMENT_PATH} name="TikTok Engagement Rate Calculator" description={ENGAGEMENT_DESCRIPTION} faqs={ENGAGEMENT_FAQS} crumbs={[{ name: "Home", path: "/" }, { name: "Free tools", path: "/tools" }, { name: "Engagement rate calculator", path: ENGAGEMENT_PATH }]} />
       <h1 className="mt-4 text-[36px] md:text-[48px] font-semibold leading-[1.05] tracking-[-0.04em]">TikTok Engagement Rate Calculator</h1>
-      <Bluf>Enter followers and the average likes, comments and shares per video. Engagement rate = (likes + comments + shares) / followers. We compare it with the median for your follower tier from a published creator index, because the "normal" rate falls as accounts grow.</Bluf>
+      <Bluf>A good TikTok engagement rate depends on account size: above {KOLECT_TIERS[0].engagementPerFollowerPct}% is above the median for accounts under 10K followers, above {KOLECT_TIERS[1].engagementPerFollowerPct}% for 10K-100K, and above {KOLECT_TIERS[4].engagementPerFollowerPct}% for 1M+ (Kolect creator index). Enter followers and the average likes, comments and shares per video. Engagement rate = (likes + comments + shares) / followers. We compare it with the median for your follower tier from a published creator index, because the "normal" rate falls as accounts grow.</Bluf>
       <div className="mt-8 grid gap-6 rounded-2xl border border-[#E9E9EC] p-5 md:grid-cols-2 md:p-6">
         <form className="space-y-4" onSubmit={(e) => e.preventDefault()} aria-label="Engagement calculator inputs">
           <NumberField id="followers" label="Followers" value={followers} onChange={setFollowers} step="1" />
@@ -76,6 +76,7 @@ export default function EngagementRateTool() {
             note="Likes only (comments and shares were not in this data), measured per view, so not comparable with the follower-based rate above." />
         </Section>
       )}
+      <p className="mt-8 text-[15px] text-[#2A2C30]">Picking creators for a TikTok Shop product? Estimate what a creator would earn with the <a className="underline" href="/tools/tiktok-affiliate-commission-calculator/">affiliate commission calculator</a>, then check the commission still leaves you profit in the <a className="underline" href="/tools/tiktok-shop-profit-calculator/">TikTok Shop profit calculator</a>.</p>
       <FaqBlock faqs={ENGAGEMENT_FAQS} />
       <SourceList ids={["kolectRates"]} extra={creators ? <li>Promo-video likes: TikProfitPro creator database snapshot, {creators.creators} creators and {creators.videos} promo videos for 50 trending TikTok Shop US products.</li> : null} />
       <HubLinks current={ENGAGEMENT_PATH} />

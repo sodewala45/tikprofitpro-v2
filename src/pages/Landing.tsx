@@ -75,7 +75,7 @@ const Landing = () => {
               </div>
               <div className="mt-10 lg:mt-0">
                 <motion.p variants={fade} className="mk-lead max-w-[460px]">
-                  TikProfitPro is an e-commerce product research tool built for TikTok Shop sellers. Most product research tools show you what's popular. This one also tells you whether the margin survives TikTok's fees and who can actually make the product.
+                  TikProfitPro is a TikTok Shop product finder and e-commerce product research tool built for sellers. Most product research tools show you what's popular. This one also tells you whether the margin survives TikTok's fees and who can actually make the product.
                   <br /><br />
                   Spot products while they're still emerging, check the real margin after TikTok's 6% referral fee and creator commission, and match suppliers on Alibaba and AliExpress. One tool, ten minutes.
                 </motion.p>
@@ -145,7 +145,7 @@ const Landing = () => {
       <section id="features" className="py-20 md:py-28">
         <div className="mk-container">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <h2 className="mk-h2">Find trending products with a real product research tool</h2>
+            <h2 className="mk-h2">A TikTok Shop product finder that spots trending products early</h2>
             <p className="mk-lead mt-5">Sort trending TikTok Shop products by momentum, sales and margin. Each one is tagged with where it is in its life cycle, so you know what to launch and what to skip.</p>
           </Reveal>
           <Reveal className="mt-12 md:mt-16">
