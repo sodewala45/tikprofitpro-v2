@@ -59,7 +59,24 @@ export function setTrackUser(email: string | null) {
   currentEmail = email ? email.toLowerCase() : null;
 }
 
+// GA4 recommended event names, so the SEO app can count signups per landing page (key events).
+const GA4_EVENTS: Record<string, string> = { signup: "sign_up", login: "login", upgrade_click: "begin_checkout" };
+
+function sendToGa4(event: string, props: Record<string, unknown>) {
+  const name = GA4_EVENTS[event];
+  const g = (window as any).gtag;
+  if (!name || typeof g !== "function") return;
+  try {
+    const params: Record<string, unknown> = {};
+    if (typeof props.method === "string") params.method = props.method;
+    if (typeof props.plan === "string") params.plan = props.plan;
+    if (typeof props.from === "string") params.from = props.from;
+    g("event", name, params);
+  } catch { /* analytics must never break the app */ }
+}
+
 export function track(event: string, props: Record<string, unknown> = {}) {
+  sendToGa4(event, props);
   const ft = firstTouch();
   (api as any)
     .track({ anon_id: anonId(), event, user_email: currentEmail, path: window.location.pathname, props: { ...props, src: ft.src, med: ft.med } })
